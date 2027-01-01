@@ -276,7 +276,7 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
     narrative: [
       "The name \"excalidraw-persistence\" tells the origin story. It started as a way to save Excalidraw drawings, just persistence, nothing more. A simple backend to store scenes in MongoDB, a login screen so they'd be private. That was the whole idea.",
       "But each solved problem revealed the next one. Saving led to autosave, autosave needed crash safety (WAL-backed recovery), sharing led to permissions, multiple drawings led to folders, folders needed search, and then the team needed more than just drawings. Documents arrived via TipTap with 6 custom extensions. Kanban boards followed with full project management capabilities.",
-      "78,415 lines later, it's a full collaborative workspace with realtime collaboration, ClickUp bidirectional sync, an MCP server for Claude integration, and a tamagotchi pet with 8-directional eye tracking, because we are professionals at Converty.",
+      "78,415 lines later, it's a full collaborative workspace with realtime collaboration, ClickUp bidirectional sync, an MCP server for Claude integration, and a tamagotchi pet with 8-directional eye tracking.",
     ],
     architecture: [
       {

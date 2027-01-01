@@ -241,13 +241,13 @@ export function getFeaturedProjects(): Project[] {
       title: "Excalidraw Atelier",
       subtitle: "Collaborative Workspace",
       description:
-        "What started as 'I just want to save my drawings' became 78,415 lines of production code. A full collaborative workspace with three content types, realtime collaboration, and a distinctive Editorial Atelier design language. Used daily by ~30 people.",
+        "What started as 'I just want to save my drawings' became 78,415 lines of production code. A full collaborative workspace with three content types, realtime collaboration, and a distinctive Editorial Atelier design language.",
       angle:
-        "It started as \"excalidraw-persistence\", just a way to save drawings. Then each solved problem revealed the next. 78,415 lines later, it's a full collaborative workspace used daily by ~30 people. Yes, it has a tamagotchi pet because we are professionals at Converty!",
+        "It started as \"excalidraw-persistence\", just a way to save drawings. Then each solved problem revealed the next. 78,415 lines later, it's a full collaborative workspace. And yes, it has a tamagotchi pet.",
       stats: [
         { value: "78,415", label: "lines of code" },
         { value: "3", label: "content types" },
-        { value: "~30", label: "daily users" },
+        { value: "14+", label: "MCP tools" },
         { value: "11", label: "test suites" },
       ],
       highlights: [
@@ -569,8 +569,7 @@ export function getExperience(): Experience[] {
         "Built the nanoUSD billing engine (248 tests) and the AI credits product on top: packs, coupons, refunds, ledger health checks",
         "Built the Landing Page Generator: 7 agents, 6 copywriting frameworks, 862 pages for 396 stores in the last 30 days",
         "Shipped fixes after outside security testing, including a shared guarded browser for every server-side fetch",
-        "Created Excalidraw Atelier: 78,415 LOC collaborative workspace used daily by the team",
-        "Integrated delivery providers (Megafast, DV Delivery), backend + admin UI",
+                "Integrated delivery providers (Megafast, DV Delivery), backend + admin UI",
       ],
     },
     {
