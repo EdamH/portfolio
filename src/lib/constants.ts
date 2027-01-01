@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   url: "https://edamhamza.vercel.app",
   email: "hamzaedam01@gmail.com",
   birthdate: "2001-04-03",
-  location: "Bali, Indonesia · remote",
+  location: "Tunisia · remote",
   role: "Lead GenAI Software Engineer",
   company: "Converty",
   companyUrl: "https://converty.shop",

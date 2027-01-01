@@ -3,9 +3,9 @@
 import { useState, useEffect } from "react";
 import { LuClock, LuGlobe } from "react-icons/lu";
 
-const TIMEZONE = "Asia/Makassar"; // Bali, WITA, UTC+8
-const WORK_START = 12;
-const WORK_END = 22;
+const TIMEZONE = "Africa/Tunis"; // UTC+1
+const WORK_START = 9;
+const WORK_END = 19;
 
 export default function AvailabilityStrip() {
   const [now, setNow] = useState<Date | null>(null);
@@ -69,7 +69,7 @@ export default function AvailabilityStrip() {
         <div className="flex items-center gap-2 text-muted">
           <LuGlobe size={12} className="text-accent shrink-0" />
           <span className="font-mono text-xs">
-            Bali, WITA (UTC+8) · 7h ahead of Tunisia
+            CET (UTC+1)
           </span>
         </div>
       </div>

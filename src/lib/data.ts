@@ -558,7 +558,7 @@ export function getExperience(): Experience[] {
       period: "Oct 2025 – Present",
       company: "Converty",
       role: "Lead GenAI Software Engineer",
-      location: "Remote from Bali, Indonesia",
+      location: "Tunisia · Remote",
       type: "Full-time",
       keyPoint:
         "Leads AI at Converty and shares the lead on its wider software, reviewing the team's work. Takes each feature from database to interface and owns the architecture and performance decisions behind it: a seller assistant 2,716 stores used in its first 10 days, an MCP server with 400K+ tool calls, and the 46-agent AI framework and billing underneath.",
@@ -891,7 +891,7 @@ export function getAboutData(): AboutData {
   return {
     bio: "I build systems end-to-end, from the model layer to the infrastructure it runs on. My work spans generative AI, full-stack development, data engineering, DevOps, and embedded systems. Not because I hop between fields, but because the best solutions don't respect domain boundaries.",
     highlights: [
-      "Tunisian engineer working remotely from Bali since September 2026, with full architectural ownership of Converty's AI across a 7-hour time difference",
+      "Tunisian engineer working remotely, with full architectural ownership of Converty's AI",
       "Full-stack by default: every feature from database to interface, with the architecture and performance decisions that shape it",
       "SUP'COM ICT Engineering, High Honors (entrance exam rank 89/1,831)",
       "Built Friday, an AI seller assistant used by 2,716 stores in its first 10 days, plus a 102-tool MCP server and a 46-agent AI framework",
