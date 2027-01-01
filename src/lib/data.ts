@@ -561,7 +561,7 @@ export function getExperience(): Experience[] {
       location: "Remote from Bali, Indonesia",
       type: "Full-time",
       keyPoint:
-        "Lead on Converty's AI and one of its software leads, reviewing the team's work. Full architectural ownership of its AI: a seller assistant used by 2,716 stores in its first 10 days, an MCP server handling 400K+ tool calls, and the 46-agent AI framework and billing underneath.",
+        "Lead on Converty's AI and one of its software leads, reviewing the team's work. I build what I ship end to end, backend and frontend, and make the architecture and performance calls across them. Full architectural ownership of its AI: a seller assistant used by 2,716 stores in its first 10 days, an MCP server handling 400K+ tool calls, and the 46-agent AI framework and billing underneath.",
       bullets: [
         "Built Friday, the AI seller assistant live for every seller: 141 tools, 20 playbooks, brand kits and image generation, 30,537 messages from 2,716 stores in its first 10 days",
         "Shipped the Converty MCP server: 102 tools, OAuth 2.1 + PKCE, 423K tool calls from 609 stores in Claude, ChatGPT and other clients",
@@ -893,6 +893,7 @@ export function getAboutData(): AboutData {
     bio: "I build systems end-to-end, from the model layer to the infrastructure it runs on. My work spans generative AI, full-stack development, data engineering, DevOps, and embedded systems. Not because I hop between fields, but because the best solutions don't respect domain boundaries.",
     highlights: [
       "Tunisian engineer working remotely from Bali since September 2026, with full architectural ownership of Converty's AI across a 7-hour time difference",
+      "Not just the AI: I build the backend and frontend of what I ship, and make the architecture and optimization decisions across them",
       "SUP'COM ICT Engineering, High Honors (entrance exam rank 89/1,831)",
       "Built Friday, an AI seller assistant used by 2,716 stores in its first 10 days, plus a 102-tool MCP server and a 46-agent AI framework",
       "Perfect English (TOEIC 990/990), native Arabic, bilingual French",
