@@ -1,6 +1,6 @@
-# edamhamza.dev
+# Edam Hamza · Portfolio
 
-Personal portfolio built with Next.js 16, Tailwind CSS v4, and Framer Motion.
+Live at **[edamhamza.vercel.app](https://edamhamza.vercel.app)**. Personal portfolio built with Next.js 16, Tailwind CSS v4, and Framer Motion.
 
 ## Tech Stack
 
@@ -25,7 +25,14 @@ src/
   app/           # Next.js app router pages and API routes
   components/    # UI components and sections
   lib/           # Data, types, and utilities
-public/          # Static assets (images, resume)
+public/          # Static assets (images, resume.pdf)
+resume/          # LaTeX source of the resume
+```
+
+## Resume
+
+```bash
+cd resume && tectonic resume.tex && mv resume.pdf ../public/resume.pdf
 ```
 
 ## License
