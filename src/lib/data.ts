@@ -113,11 +113,11 @@ export function getFeaturedProjects(): Project[] {
     {
       slug: "uranus",
       title: "URANUS",
-      subtitle: "Converty's AI Platform",
+      subtitle: "Converty's AI Framework",
       description:
         "The AI backbone of Converty. 46 agents in 17 families (Friday, brand kits, landing pages, the store builder, storefront chat, product descriptions, imports, SEO, translation) run through one runner and hook pipeline, and every one inherits credit billing, rate limits, caching and security from the core.",
       angle:
-        "One infrastructure layer, any agent, any model. URANUS is the platform every Converty AI feature plugs into, and its billing is built so the charge lands only if the work delivers: credits are reserved up front and settled in the same transaction as the delivered artifact. I architected it and lead it, with 702 of its 1,352 commits.",
+        "One infrastructure layer, any agent, any model. URANUS is the framework every Converty AI feature is built on, and its billing is built so the charge lands only if the work delivers: credits are reserved up front and settled in the same transaction as the delivered artifact. I architected it and lead it, with 702 of its 1,352 commits.",
       stats: [
         { value: "46", label: "AI agents" },
         { value: "17", label: "agent families" },
@@ -558,14 +558,14 @@ export function getExperience(): Experience[] {
       period: "Oct 2025 – Present",
       company: "Converty",
       role: "GenAI Engineer, Platform & Development Automation",
-      location: "Ariana, Tunisia",
+      location: "Remote from Bali, Indonesia",
       type: "Full-time",
       keyPoint:
-        "Full architectural ownership of Converty's AI: a seller assistant used by 2,716 stores in its first 10 days, an MCP server handling 400K+ tool calls, and the 46-agent platform and billing underneath.",
+        "Full architectural ownership of Converty's AI: a seller assistant used by 2,716 stores in its first 10 days, an MCP server handling 400K+ tool calls, and the 46-agent AI framework and billing underneath.",
       bullets: [
         "Built Friday, the AI seller assistant live for every seller: 141 tools, 20 playbooks, brand kits and image generation, 30,537 messages from 2,716 stores in its first 10 days",
         "Shipped the Converty MCP server: 102 tools, OAuth 2.1 + PKCE, 423K tool calls from 609 stores in Claude, ChatGPT and other clients",
-        "Architected and lead URANUS, the AI platform behind 46 agents, with a credit ledger that only charges when the work delivers",
+        "Architected and lead URANUS, the AI framework behind 46 agents, with a credit ledger that only charges when the work delivers",
         "Built the nanoUSD billing engine (248 tests) and the AI credits product on top: packs, coupons, refunds, ledger health checks",
         "Built the Landing Page Generator: 7 agents, 6 copywriting frameworks, 862 pages for 396 stores in the last 30 days",
         "Shipped fixes after outside security testing, including a shared guarded browser for every server-side fetch",
@@ -892,10 +892,10 @@ export function getAboutData(): AboutData {
   return {
     bio: "I build systems end-to-end, from the model layer to the infrastructure it runs on. My work spans generative AI, full-stack development, data engineering, DevOps, and embedded systems. Not because I hop between fields, but because the best solutions don't respect domain boundaries.",
     highlights: [
-      "Tunisian engineer with full architectural ownership at Converty",
+      "Tunisian engineer working remotely from Bali since September 2026, with full architectural ownership of Converty's AI across a 7-hour time difference",
       "SUP'COM ICT Engineering, High Honors (entrance exam rank 89/1,831)",
-      "Built Friday, an AI seller assistant used by 2,716 stores in its first 10 days, plus a 102-tool MCP server and a 46-agent AI platform",
-      "Perfect English (TOEIC 990/990), native Arabic and French",
+      "Built Friday, an AI seller assistant used by 2,716 stores in its first 10 days, plus a 102-tool MCP server and a 46-agent AI framework",
+      "Perfect English (TOEIC 990/990), native Arabic, bilingual French",
     ],
     languages: getLanguages(),
     education: getEducation(),

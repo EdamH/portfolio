@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     "MCP server developer",
     "full-stack engineer",
     "Converty",
-    "Ariana Tunisia",
+    "remote GenAI engineer",
   ],
   category: "technology",
   icons: {

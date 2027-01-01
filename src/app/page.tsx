@@ -65,8 +65,8 @@ function JsonLd() {
     },
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Ariana",
-      addressCountry: "TN",
+      addressLocality: "Bali",
+      addressCountry: "ID",
     },
   };
 

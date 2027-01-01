@@ -4,11 +4,11 @@ export const SITE_CONFIG = {
   name: "Edam Hamza",
   title: "Edam Hamza · GenAI Engineer",
   description:
-    "Full-stack GenAI engineer building production AI systems: Friday, an AI seller assistant used by 2,716 stores in its first 10 days, a 102-tool MCP server with 400K+ tool calls, and the 46-agent platform and billing underneath.",
+    "Full-stack GenAI engineer building production AI systems: Friday, an AI seller assistant used by 2,716 stores in its first 10 days, a 102-tool MCP server with 400K+ tool calls, and the 46-agent AI framework and billing underneath.",
   url: "https://edamhamza.vercel.app",
   email: "hamzaedam01@gmail.com",
   birthdate: "2001-04-03",
-  location: "Ariana, Tunisia",
+  location: "Bali, Indonesia · remote",
   role: "GenAI Engineer",
   company: "Converty",
   companyUrl: "https://converty.shop",

@@ -61,7 +61,7 @@ export default async function About() {
               <div className="relative w-24 h-24 md:w-34 md:h-34 shrink-0 overflow-hidden border border-border group/photo">
                 <Image
                   src="/headshot.jpg"
-                  alt="Edam Hamza, GenAI engineer based in Ariana, Tunisia"
+                  alt="Edam Hamza, Tunisian GenAI engineer working remotely from Bali"
                   width={500}
                   height={500}
                   className="object-cover w-full h-full transition-all duration-500 saturate-[0.8] brightness-[1.05] contrast-[1.05] group-hover/photo:saturate-100 group-hover/photo:brightness-100 group-hover/photo:contrast-100"
