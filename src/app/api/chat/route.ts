@@ -7,10 +7,27 @@ import { buildSystemPrompt } from "@/lib/chat-prompt";
  */
 
 const MODEL_CHAIN = [
-  "gemini-2.5-flash",      // Best quality, 20 RPD per key
-  "gemini-2.5-flash-lite", // Good quality, 20 RPD per key
-  "gemma-3-27b-it",        // Decent quality, 14,400 RPD — the safety net
+  "gemini-3.1-flash-lite", // Fast and reliable at chat latency
+  "gemini-3.5-flash-lite", // Newer, but slow and often overloaded
+  "gemma-4-26b-a4b-it",    // Decent quality, large quota — the safety net
 ];
+
+const SAFETY_NET_MODEL = MODEL_CHAIN[MODEL_CHAIN.length - 1];
+
+/** Gemini 3 models take a thinking level; Gemma rejects any thinking config. */
+function bodyForModel(
+  model: string,
+  body: Record<string, unknown>
+): Record<string, unknown> {
+  if (!model.startsWith("gemini-")) return body;
+  return {
+    ...body,
+    generationConfig: {
+      ...(body.generationConfig as Record<string, unknown>),
+      thinkingConfig: { thinkingLevel: "minimal" },
+    },
+  };
+}
 
 /* ═══ Token cycling ═══ */
 
@@ -96,7 +113,7 @@ async function getStreamResponse(
       const res = await fetch(buildStreamUrl(model, key), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
+        body: JSON.stringify(bodyForModel(model, body)),
       });
 
       if (res.ok) return { response: res, model };
@@ -129,10 +146,10 @@ async function getNonStreamResponse(
   if (idx === -1) return null;
   const key = keys[idx];
 
-  const res = await fetch(buildUrl("gemma-3-27b-it", key), {
+  const res = await fetch(buildUrl(SAFETY_NET_MODEL, key), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    body: JSON.stringify(bodyForModel(SAFETY_NET_MODEL, body)),
   });
 
   if (!res.ok) return null;
@@ -200,7 +217,6 @@ export async function POST(request: NextRequest) {
         temperature: 0.7,
         maxOutputTokens: 1024,
         topP: 0.9,
-        thinkingConfig: { thinkingBudget: 0 },
       },
     };
 
@@ -211,7 +227,7 @@ export async function POST(request: NextRequest) {
       // Last resort: non-streaming fallback
       const text = await getNonStreamResponse(body);
       if (text) {
-        return NextResponse.json({ text, model: "gemma-3-27b-it" });
+        return NextResponse.json({ text, model: SAFETY_NET_MODEL });
       }
       return NextResponse.json(
         { error: "I'm a bit busy right now. Try again in a moment!" },

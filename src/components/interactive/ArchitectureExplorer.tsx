@@ -13,7 +13,7 @@ const INFRA_NODES: NodeInfo[] = [
   { id: "security", label: "Security", detail: "Prompt injection defense · SSRF hardening · JWT + Redis invalidation" },
   { id: "ratelimit", label: "Rate Limiting", detail: "3 layers · IP (1000/min) · Session ($0.50/day) · Per-agent budgets" },
   { id: "caching", label: "Caching", detail: "4 tiers · Context cache · Response · Embedding · Conversation state" },
-  { id: "billing", label: "Billing", detail: "nanoUSD precision · 145+ unit tests · Modality-aware pricing" },
+  { id: "billing", label: "Billing", detail: "nanoUSD precision · 248 billing tests · Modality-aware pricing" },
   { id: "resilience", label: "Resilience", detail: "Redis graceful degradation · Stream disconnect detection · RabbitMQ async" },
 ];
 

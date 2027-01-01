@@ -26,10 +26,10 @@ const TERMINAL_LINES = [
 ];
 
 const STATS = [
-  { value: "12", label: "agents" },
-  { value: "78K", label: "LOC" },
-  { value: "60K+", label: "convos" },
-  { value: "1K+", label: "generations" },
+  { value: "2.7K", label: "stores on Friday" },
+  { value: "423K", label: "MCP calls" },
+  { value: "46", label: "agents" },
+  { value: "30.5K", label: "messages" },
 ];
 
 const container = {

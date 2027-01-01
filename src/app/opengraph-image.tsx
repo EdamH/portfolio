@@ -72,13 +72,13 @@ export default function OpenGraphImage() {
             bottom: 48,
           }}
         >
-          <span>12 agents</span>
+          <span>2,716 stores on Friday</span>
           <span style={{ color: '#3f3f46' }}>·</span>
-          <span>78K LOC</span>
+          <span>46 agents</span>
           <span style={{ color: '#3f3f46' }}>·</span>
-          <span>145+ tests</span>
+          <span>423K MCP calls</span>
           <span style={{ color: '#3f3f46' }}>·</span>
-          <span>925+ commits</span>
+          <span>531 PRs</span>
         </div>
       </div>
     ),

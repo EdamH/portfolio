@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   name: "Edam Hamza",
   title: "Edam Hamza · GenAI Engineer",
   description:
-    "Full-stack GenAI engineer building production AI systems. 12 AI agents, 78K LOC collaborative tools, and end-to-end infrastructure, from model layer to deployment.",
+    "Full-stack GenAI engineer building production AI systems: Friday, an AI seller assistant used by 2,716 stores in its first 10 days, a 102-tool MCP server with 400K+ tool calls, and the 46-agent platform and billing underneath.",
   url: "https://edamhamza.vercel.app",
   email: "hamzaedam01@gmail.com",
   birthdate: "2001-04-03",
@@ -54,11 +54,11 @@ export const NAV_ITEMS = [
 
 export const KEY_NUMBERS = {
   excalidrawLOC: 78415,
-  uranusAgents: 12,
-  uranusTests: 145,
+  uranusAgents: 46,
+  uranusTests: 248,
   excalidrawTests: 11,
-  prsAuthored: 193,
-  commits: "925+",
+  prsAuthored: 531,
+  commits: "3,000+",
   languagesSupported: 13,
   toeicScore: "990/990",
   examRank: "89/1,831",
