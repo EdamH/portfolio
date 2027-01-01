@@ -362,7 +362,7 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
 
   "converty-mcp": {
     screenshots: [
-      { src: "/projects/converty-mcp/claude-chat.webp", alt: "Claude creating a coupon on a Converty demo store through the MCP server and working out the margin", caption: "One request in Claude: it looks up the product and existing coupons, creates RAMADAN10 on the store, and works out the margin from the seller's saved costs", span: "full" },
+      { src: "/projects/converty-mcp/mcp-session.webp", alt: "Claude creating a coupon on a Converty demo store through the MCP server and working out the margin", caption: "One request in Claude: it looks up the product and existing coupons, creates RAMADAN10 on the store, and works out the margin from the seller's saved costs", span: "full" },
       { src: "/projects/converty-mcp/connect-page.webp", alt: "The MCP Server page in a seller's Converty dashboard", caption: "What sellers see: one server link, step-by-step setup for Claude and ChatGPT, and a promise that risky changes always need their approval", span: "full" },
     ],
     narrative: [
