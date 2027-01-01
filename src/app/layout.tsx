@@ -41,6 +41,8 @@ export const metadata: Metadata = {
     "Edam Hamza engineer",
     "Edam Hamza GenAI",
     "Edam Hamza portfolio",
+    "Lead GenAI Software Engineer",
+    "GenAI Software Engineer",
     "GenAI Engineer",
     "Generative AI Engineer",
     "AI Engineer Tunisia",

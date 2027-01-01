@@ -24,7 +24,7 @@ function JsonLd() {
     alternateName: ["Hamza Edam", "Edam Hamza"],
     givenName: "Edam",
     familyName: "Hamza",
-    jobTitle: "GenAI Engineer",
+    jobTitle: "Lead GenAI Software Engineer",
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.url,
     image: `${SITE_CONFIG.url}/headshot.jpg`,

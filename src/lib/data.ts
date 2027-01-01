@@ -557,11 +557,11 @@ export function getExperience(): Experience[] {
     {
       period: "Oct 2025 – Present",
       company: "Converty",
-      role: "GenAI Engineer, Platform & Development Automation",
+      role: "Lead GenAI Software Engineer",
       location: "Remote from Bali, Indonesia",
       type: "Full-time",
       keyPoint:
-        "Full architectural ownership of Converty's AI: a seller assistant used by 2,716 stores in its first 10 days, an MCP server handling 400K+ tool calls, and the 46-agent AI framework and billing underneath.",
+        "Lead on Converty's AI and one of its software leads, reviewing the team's work. Full architectural ownership of its AI: a seller assistant used by 2,716 stores in its first 10 days, an MCP server handling 400K+ tool calls, and the 46-agent AI framework and billing underneath.",
       bullets: [
         "Built Friday, the AI seller assistant live for every seller: 141 tools, 20 playbooks, brand kits and image generation, 30,537 messages from 2,716 stores in its first 10 days",
         "Shipped the Converty MCP server: 102 tools, OAuth 2.1 + PKCE, 423K tool calls from 609 stores in Claude, ChatGPT and other clients",

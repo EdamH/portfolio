@@ -2,14 +2,14 @@ import type { SocialLink } from "./types";
 
 export const SITE_CONFIG = {
   name: "Edam Hamza",
-  title: "Edam Hamza · GenAI Engineer",
+  title: "Edam Hamza · Lead GenAI Software Engineer",
   description:
     "Full-stack GenAI engineer building production AI systems: Friday, an AI seller assistant used by 2,716 stores in its first 10 days, a 102-tool MCP server with 400K+ tool calls, and the 46-agent AI framework and billing underneath.",
   url: "https://edamhamza.vercel.app",
   email: "hamzaedam01@gmail.com",
   birthdate: "2001-04-03",
   location: "Bali, Indonesia · remote",
-  role: "GenAI Engineer",
+  role: "Lead GenAI Software Engineer",
   company: "Converty",
   companyUrl: "https://converty.shop",
 } as const;
