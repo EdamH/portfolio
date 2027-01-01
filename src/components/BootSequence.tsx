@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
+import { getFeaturedProjects } from "@/lib/data";
 
 // ── Boot script lines ──
 // Each line has: text, delay before showing (ms), color type
@@ -14,40 +15,28 @@ interface BootLine {
   typing?: boolean; // true = type char by char
 }
 
+// Numbers come straight from the project data, so the intro never goes stale.
+const projects = getFeaturedProjects();
+function stat(slug: string, index: number): string {
+  const s = projects.find((p) => p.slug === slug)?.stats?.[index];
+  return s ? `${s.value} ${s.label}` : "";
+}
+
 const BOOT_SCRIPT: BootLine[] = [
-  { text: "$ ssh edam@portfolio.dev", type: "command", delay: 400, typing: true },
-  { text: "Connecting to 185.92.xx.xx:22...", type: "dim", delay: 600 },
-  { text: "Authenticated (publickey).", type: "success", delay: 800 },
-  { text: "", type: "dim", delay: 200 },
-  { text: "Last login: Fri Apr 25 2026 from 10.0.0.1", type: "dim", delay: 300 },
-  { text: "", type: "dim", delay: 100 },
-  { text: "  ╔══════════════════════════════════════╗", type: "banner", delay: 100 },
-  { text: "  ║   EDAM HAMZA · Portfolio v2.0        ║", type: "banner", delay: 80 },
-  { text: "  ╚══════════════════════════════════════╝", type: "banner", delay: 80 },
-  { text: "", type: "dim", delay: 400 },
-  { text: "$ npm test", type: "command", delay: 200, typing: true },
-  { text: "", type: "dim", delay: 500 },
-  { text: "✓ 145 unit tests passed (billing engine)", type: "success", delay: 300 },
-  { text: "✓ 11 smoke test suites passed (excalidraw-atelier)", type: "success", delay: 300 },
-  { text: "✓ Claude contribution hidden. Shhhhhh.", type: "success", delay: 200 },
-  { text: "", type: "dim", delay: 400 },
-  { text: "$ systemctl status portfolio", type: "command", delay: 200, typing: true },
-  { text: "● portfolio.service · active (running)", type: "accent", delay: 500 },
-  { text: "  ├── hero .................. loaded", type: "info", delay: 120 },
-  { text: "  ├── about ................. loaded", type: "info", delay: 120 },
-  { text: "  ├── projects .............. loaded", type: "info", delay: 120 },
-  { text: "  ├── experience ............ loaded", type: "info", delay: 120 },
-  { text: "  ├── skills ................ loaded", type: "info", delay: 120 },
-  { text: "  └── contact ............... loaded", type: "info", delay: 120 },
-  { text: "", type: "dim", delay: 400 },
-  { text: "$ ./launch --production", type: "command", delay: 200, typing: true },
-  { text: "→ Initializing systems...", type: "accent", delay: 600 },
-  { text: "→ All services operational", type: "accent", delay: 400 },
+  { text: "$ ssh edam@portfolio", type: "command", delay: 150, typing: true },
+  { text: "Authenticated (publickey).", type: "success", delay: 250 },
+  { text: "", type: "dim", delay: 80 },
+  { text: "$ status --production", type: "command", delay: 150, typing: true },
+  { text: `✓ Friday ........ ${stat("friday", 0)}`, type: "success", delay: 220 },
+  { text: `✓ MCP ........... ${stat("converty-mcp", 2)}`, type: "success", delay: 160 },
+  { text: `✓ URANUS ........ ${stat("uranus", 0)}`, type: "success", delay: 160 },
+  { text: `✓ Storefront AI . ${stat("storefront-chatbot", 0)}`, type: "success", delay: 160 },
+  { text: "", type: "dim", delay: 120 },
 ];
 
 // Progress bar is handled separately after the lines
 
-const TYPE_CHAR_SPEED = 35;
+const TYPE_CHAR_SPEED = 18;
 
 function getLineColor(type: LineType): string {
   switch (type) {
@@ -73,29 +62,21 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
   const [morphing, setMorphing] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
   const [skipHintVisible, setSkipHintVisible] = useState(false);
-  const [skipPrimed, setSkipPrimed] = useState(false); // first interaction primes, second skips
   const skipRef = useRef(false); // to break out of the async loop
 
-  // Show skip hint after 2s
+  // Show skip hint after 0.8s
   useEffect(() => {
-    const t = setTimeout(() => setSkipHintVisible(true), 2000);
+    const t = setTimeout(() => setSkipHintVisible(true), 800);
     return () => clearTimeout(t);
   }, []);
 
-  // Skip handler — first tap primes, second tap skips
+  // Skip handler — one click or key press
   const handleSkip = useCallback(() => {
     if (morphing) return;
-    if (!skipPrimed) {
-      setSkipPrimed(true);
-      // Auto-reset after 3s if they don't follow through
-      setTimeout(() => setSkipPrimed(false), 3000);
-      return;
-    }
-    // Second tap — actually skip
     skipRef.current = true;
     setMorphing(true);
-    setTimeout(() => onComplete(), 900);
-  }, [skipPrimed, morphing, onComplete]);
+    setTimeout(() => onComplete(), 700);
+  }, [morphing, onComplete]);
 
   // Listen for keypress + click/tap
   useEffect(() => {
@@ -132,14 +113,13 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
 
           // Human-like delay per character
           const char = text[i];
-          let delay = TYPE_CHAR_SPEED + Math.random() * 50;
+          let delay = TYPE_CHAR_SPEED + Math.random() * 20;
 
           // Slightly longer pause after spaces (word boundaries)
-          if (char === " ") delay += 30 + Math.random() * 40;
+          if (char === " ") delay += 10 + Math.random() * 20;
           // Brief stumble on special chars
-          if ("-/.@".includes(char)) delay += 20 + Math.random() * 30;
-          // Occasional micro-pause (5% chance) — like a human hesitating
-          if (Math.random() < 0.05) delay += 80 + Math.random() * 100;
+          if ("-/.@".includes(char)) delay += 10 + Math.random() * 10;
+          
           // Burst of speed on easy stretches (20% chance)
           if (Math.random() < 0.2) delay *= 0.5;
 
@@ -181,18 +161,18 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
 
       // Progress bar
       if (cancelled) return;
-      await sleep(300);
+      await sleep(100);
       setProgress(0);
 
-      for (let i = 0; i <= 100; i += 4) {
+      for (let i = 0; i <= 100; i += 10) {
         if (cancelled) return;
         setProgress(i);
-        await sleep(30 + Math.random() * 20);
+        await sleep(25);
       }
       setProgress(100);
 
       // Brief pause then slide away
-      await sleep(800);
+      await sleep(450);
       if (cancelled) return;
       setMorphing(true);
 
@@ -210,8 +190,8 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
 
   const progressBar = progress >= 0
     ? "→ Launching portfolio " +
-      "▓".repeat(Math.floor(progress / 4)) +
-      "░".repeat(25 - Math.floor(progress / 4)) +
+      "▓".repeat(Math.floor(progress / 5)) +
+      "░".repeat(20 - Math.floor(progress / 5)) +
       ` ${progress}%`
     : null;
 
@@ -239,11 +219,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
       {/* Skip hint — bottom right */}
       {skipHintVisible && !morphing && (
         <div className="absolute bottom-6 right-6 z-10 font-mono text-xs animate-fade-in">
-          {skipPrimed ? (
-            <span className="text-accent">press again to skip ▸</span>
-          ) : (
-            <span className="text-neutral-600">click or press any key to skip ▸</span>
-          )}
+          <span className="text-neutral-600">click or press any key to skip ▸</span>
         </div>
       )}
 

@@ -12,6 +12,10 @@ export interface Project {
   collaborator?: string;
   collaboratorUrl?: string;
   stats?: { value: string; label: string }[];
+  /** Top-tier home card: short lead shown instead of `angle`. */
+  summary?: string;
+  /** Top-tier home card: exactly the points shown (full `highlights` stay on the detail page). Projects with these get the large card. */
+  keyPoints?: string[];
   featured: boolean;
   visualOpportunity?: string;
 }

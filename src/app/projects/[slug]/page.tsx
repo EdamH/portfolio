@@ -187,13 +187,13 @@ export default async function ProjectPage({ params }: Props) {
               <h2 className="font-mono text-accent text-sm tracking-wider uppercase mb-6">
                 // In Action
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 md:grid-flow-dense gap-4">
                 {details.screenshots.map((shot, i) => (
                   <figure
                     key={i}
-                    className={`border border-card-border bg-card overflow-hidden ${(shot.span ?? "half") === "full" ? "md:col-span-2" : ""}`}
+                    className={`border border-card-border bg-card overflow-hidden ${(shot.span ?? "half") === "full" ? "md:col-span-2" : ""} ${shot.span === "tall" ? "md:row-span-2 flex flex-col" : ""}`}
                   >
-                    <div className="relative aspect-video bg-surface saturate-[0.80]">
+                    <div className={`relative bg-surface saturate-[0.80] ${shot.span === "tall" ? "aspect-[4/5] md:aspect-auto md:flex-1" : "aspect-video"}`}>
                       <Image
                         src={shot.src}
                         alt={shot.alt}
@@ -204,7 +204,7 @@ export default async function ProjectPage({ params }: Props) {
                             : "(max-width: 768px) 100vw, 50vw"
                         }
                         className="w-full h-full"
-                        style={{ objectFit: shot.fit ?? "cover" }}
+                        style={{ objectFit: shot.span === "tall" ? "contain" : shot.fit ?? "cover" }}
                       />
                       <div className="absolute inset-0 bg-accent/10 mix-blend-overlay pointer-events-none" />
                     </div>
